@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browse Jobs –CareerNova</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">Career<span>Nova</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="jobs.html" class="active">Browse Jobs</a></li>
+      <li><a href="companies.html">Companies</a></li>
+      <li><a href="post-job.html">Post a Job</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn-ghost">Sign In</a>
+      <a href="register.html" class="btn-primary">Get Started</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="page-header">
+    <div class="page-header-inner">
+      <h1>Browse Jobs</h1>
+      <form class="search-bar compact" id="job-search-form">
+        <div class="search-field">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="search-q" placeholder="Job title or keyword" />
+        </div>
+        <div class="search-field">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <input type="text" id="search-loc" placeholder="Location or Remote" />
+        </div>
+        <button type="submit" class="btn-primary search-btn">Search</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="jobs-page-layout">
+    <!-- FILTERS SIDEBAR -->
+    <aside class="filters-sidebar">
+      <div class="filter-group">
+        <h3>Job Type</h3>
+        <label class="checkbox-label"><input type="checkbox" value="Full-time" class="filter-type" checked /> Full-time</label>
+        <label class="checkbox-label"><input type="checkbox" value="Part-time" class="filter-type" /> Part-time</label>
+        <label class="checkbox-label"><input type="checkbox" value="Contract" class="filter-type" /> Contract</label>
+        <label class="checkbox-label"><input type="checkbox" value="Internship" class="filter-type" /> Internship</label>
+      </div>
+      <div class="filter-group">
+        <h3>Experience Level</h3>
+        <label class="checkbox-label"><input type="checkbox" value="Entry" class="filter-exp" /> Entry Level</label>
+        <label class="checkbox-label"><input type="checkbox" value="Mid" class="filter-exp" /> Mid Level</label>
+        <label class="checkbox-label"><input type="checkbox" value="Senior" class="filter-exp" /> Senior</label>
+        <label class="checkbox-label"><input type="checkbox" value="Lead" class="filter-exp" /> Lead / Manager</label>
+      </div>
+      <div class="filter-group">
+        <h3>Salary Range</h3>
+        <label class="checkbox-label"><input type="checkbox" value="0-60" class="filter-sal" /> Under $60k</label>
+        <label class="checkbox-label"><input type="checkbox" value="60-100" class="filter-sal" /> $60k – $100k</label>
+        <label class="checkbox-label"><input type="checkbox" value="100-150" class="filter-sal" /> $100k – $150k</label>
+        <label class="checkbox-label"><input type="checkbox" value="150+" class="filter-sal" /> $150k+</label>
+      </div>
+      <div class="filter-group">
+        <h3>Work Mode</h3>
+        <label class="checkbox-label"><input type="checkbox" value="Remote" class="filter-mode" /> Remote</label>
+        <label class="checkbox-label"><input type="checkbox" value="Hybrid" class="filter-mode" /> Hybrid</label>
+        <label class="checkbox-label"><input type="checkbox" value="Onsite" class="filter-mode" /> On-site</label>
+      </div>
+      <button class="btn-outline full-width" id="clear-filters">Clear Filters</button>
+    </aside>
+
+    <!-- JOB LISTINGS -->
+    <main class="jobs-main">
+      <div class="jobs-toolbar">
+        <span id="results-count">Loading jobs...</span>
+        <select id="sort-select" class="sort-select">
+          <option value="recent">Most Recent</option>
+          <option value="salary">Highest Salary</option>
+          <option value="alpha">A – Z</option>
+        </select>
+      </div>
+      <div class="jobs-list" id="jobs-list">
+        <!-- populated by JS -->
+      </div>
+      <div class="pagination" id="pagination"></div>
+    </main>
+  </div>
+
+  <!-- JOB DETAIL MODAL -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="job-modal">
+      <button class="modal-close" id="modal-close">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Career<span>Nova</span></a>
+        <p>Connecting talented people with companies that care about their work.</p>
+      </div>
+      <div class="footer-col">
+        <strong>For Job Seekers</strong>
+        <a href="jobs.html">Browse Jobs</a>
+        <a href="companies.html">Companies</a>
+        <a href="register.html">Create Profile</a>
+      </div>
+      <div class="footer-col">
+        <strong>For Employers</strong>
+        <a href="post-job.html">Post a Job</a>
+        <a href="#">Pricing</a>
+      </div>
+      <div class="footer-col">
+        <strong>Company</strong>
+        <a href="#">About</a>
+        <a href="#">Blog</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 CareerNova. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/jobs.js"></script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Post a Job – CareerNova</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">Career<span>Nova</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="jobs.html">Browse Jobs</a></li>
+      <li><a href="companies.html">Companies</a></li>
+      <li><a href="post-job.html" class="active">Post a Job</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn-ghost">Sign In</a>
+      <a href="register.html" class="btn-primary">Get Started</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="page-header">
+    <div class="page-header-inner">
+      <h1>Post a Job</h1>
+      <p class="page-sub">Reach thousands of qualified candidates in minutes</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="form-layout">
+      <div class="form-card">
+        <form id="post-job-form" novalidate>
+          <div class="form-section-title">Job Details</div>
+
+          <div class="form-group">
+            <label for="job-title">Job Title <span class="required">*</span></label>
+            <input type="text" id="job-title" placeholder="e.g. Senior Product Designer" required />
+            <span class="field-error" id="err-title"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="job-company">Company Name <span class="required">*</span></label>
+              <input type="text" id="job-company" placeholder="e.g. Acme Corp" required />
+              <span class="field-error" id="err-company"></span>
+            </div>
+            <div class="form-group">
+              <label for="job-category">Category <span class="required">*</span></label>
+              <select id="job-category" required>
+                <option value="">Select category</option>
+                <option>Engineering</option>
+                <option>Design</option>
+                <option>Marketing</option>
+                <option>Data & AI</option>
+                <option>Product</option>
+                <option>Finance</option>
+                <option>Sales</option>
+                <option>Operations</option>
+                <option>HR</option>
+                <option>Other</option>
+              </select>
+              <span class="field-error" id="err-category"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="job-type">Job Type <span class="required">*</span></label>
+              <select id="job-type" required>
+                <option value="">Select type</option>
+                <option>Full-time</option>
+                <option>Part-time</option>
+                <option>Contract</option>
+                <option>Internship</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="job-mode">Work Mode <span class="required">*</span></label>
+              <select id="job-mode" required>
+                <option value="">Select mode</option>
+                <option>Remote</option>
+                <option>Hybrid</option>
+                <option>Onsite</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="job-location">Location</label>
+              <input type="text" id="job-location" placeholder="e.g. San Francisco, CA" />
+            </div>
+            <div class="form-group">
+              <label for="job-salary">Salary Range</label>
+              <input type="text" id="job-salary" placeholder="e.g. $90,000 – $120,000" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="job-exp">Experience Level <span class="required">*</span></label>
+              <select id="job-exp" required>
+                <option value="">Select level</option>
+                <option>Entry</option>
+                <option>Mid</option>
+                <option>Senior</option>
+                <option>Lead</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="job-deadline">Application Deadline</label>
+              <input type="date" id="job-deadline" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="job-desc">Job Description <span class="required">*</span></label>
+            <textarea id="job-desc" rows="6" placeholder="Describe the role, responsibilities, and what success looks like..." required></textarea>
+            <span class="field-error" id="err-desc"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="job-requirements">Requirements</label>
+            <textarea id="job-requirements" rows="4" placeholder="List required skills, qualifications, and experience..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="job-benefits">Benefits & Perks</label>
+            <textarea id="job-benefits" rows="3" placeholder="Health insurance, 401k, unlimited PTO..."></textarea>
+          </div>
+
+          <div class="form-section-title" style="margin-top:2rem">Contact & Apply</div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contact-name">Contact Name <span class="required">*</span></label>
+              <input type="text" id="contact-name" placeholder="Hiring manager name" required />
+            </div>
+            <div class="form-group">
+              <label for="contact-email">Contact Email <span class="required">*</span></label>
+              <input type="email" id="contact-email" placeholder="hr@company.com" required />
+              <span class="field-error" id="err-email"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="apply-url">Application URL (optional)</label>
+            <input type="url" id="apply-url" placeholder="https://careers.yourcompany.com/apply" />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary btn-lg full-width">Post Job Listing</button>
+          </div>
+        </form>
+
+        <div class="success-message hidden" id="success-msg">
+          <div class="success-icon">✓</div>
+          <h2>Job Posted Successfully!</h2>
+          <p>Your listing is now live and visible to thousands of candidates.</p>
+          <a href="jobs.html" class="btn-primary">View All Jobs</a>
+        </div>
+      </div>
+
+      <div class="form-sidebar">
+        <div class="sidebar-card">
+          <h3>Why CareerNova?</h3>
+          <ul class="benefit-list">
+            <li>✓ Reach 98,000+ active job seekers</li>
+            <li>✓ Listings go live instantly</li>
+            <li>✓ Filter applicants by skill & experience</li>
+            <li>✓ ATS-friendly application flow</li>
+            <li>✓ Real-time applicant dashboard</li>
+          </ul>
+        </div>
+        <div class="sidebar-card highlight-card">
+          <h3>Free to post</h3>
+          <p>Your first job listing is always free. No credit card required.</p>
+          <a href="register.html" class="btn-primary full-width">Create Employer Account</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"></a> Career<span>Nova</span></a>
+        <p>Connecting talented people with companies that care.</p>
+      </div>
+      <div class="footer-col">
+        <strong>For Job Seekers</strong>
+        <a href="jobs.html">Browse Jobs</a>
+        <a href="register.html">Create Profile</a>
+      </div>
+      <div class="footer-col">
+        <strong>For Employers</strong>
+        <a href="post-job.html">Post a Job</a>
+        <a href="#">Pricing</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 CareerNova. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script src="js/post-job.js"></script>
+</body>
+</html>

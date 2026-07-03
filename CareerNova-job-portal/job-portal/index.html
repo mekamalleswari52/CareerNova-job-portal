@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerNova – Find Your Next Role</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">Career<span>Nova</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="jobs.html">Browse Jobs</a></li>
+      <li><a href="companies.html">Companies</a></li>
+      <li><a href="post-job.html">Post a Job</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn-ghost">Sign In</a>
+      <a href="register.html" class="btn-primary">Get Started</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Over 12,000 roles updated daily</p>
+      <h1>Find work that<br /><span class="gradient-text">actually fits.</span></h1>
+      <p class="hero-sub">Search jobs by skill, location, or company — then apply in under 2 minutes with your CareerNova profile.</p>
+      <form class="search-bar" action="jobs.html" method="get">
+        <div class="search-field">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" name="q" placeholder="Job title, skill, or company" />
+        </div>
+        <div class="search-field">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <input type="text" name="location" placeholder="City, state, or Remote" />
+        </div>
+        <button type="submit" class="btn-primary search-btn">Search Jobs</button>
+      </form>
+      <div class="popular-tags">
+        <span>Popular:</span>
+        <a href="jobs.html?q=design">Product Design</a>
+        <a href="jobs.html?q=engineering">Engineering</a>
+        <a href="jobs.html?q=marketing">Marketing</a>
+        <a href="jobs.html?q=remote">Remote</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="card-float card-1">
+        <div class="card-avatar" style="background:#6366f1"></div>
+        <div>
+          <strong>Senior Designer</strong>
+          <span>Figma · San Francisco</span>
+        </div>
+        <span class="badge new">New</span>
+      </div>
+      <div class="card-float card-2">
+        <div class="card-avatar" style="background:#10b981"></div>
+        <div>
+          <strong>Backend Engineer</strong>
+          <span>Stripe · Remote</span>
+        </div>
+        <span class="badge hot">Hot</span>
+      </div>
+      <div class="card-float card-3">
+        <div class="card-avatar" style="background:#f59e0b"></div>
+        <div>
+          <strong>Growth Lead</strong>
+          <span>Linear · New York</span>
+        </div>
+        <span class="badge">$140k+</span>
+      </div>
+      <div class="hero-stat-bubble">
+        <strong>2.4k</strong>
+        <span>applied today</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <section class="stats-bar">
+    <div class="stat"><strong>12,400+</strong><span>Active Jobs</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><strong>3,800+</strong><span>Companies Hiring</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><strong>98k+</strong><span>Job Seekers</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><strong>4.8 ★</strong><span>Avg. Rating</span></div>
+  </section>
+
+  <!-- FEATURED JOBS -->
+  <section class="section">
+    <div class="section-header">
+      <div>
+        <p class="section-eyebrow">Handpicked for You</p>
+        <h2 class="section-title">Featured Opportunities</h2>
+      </div>
+      <a href="jobs.html" class="btn-outline">View all jobs →</a>
+    </div>
+    <div class="jobs-grid" id="featured-jobs">
+      <!-- populated by JS -->
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section section-dark">
+    <div class="section-header">
+      <div>
+        <p class="section-eyebrow">Explore by Field</p>
+        <h2 class="section-title">Browse Categories</h2>
+      </div>
+    </div>
+    <div class="categories-grid">
+      <a href="jobs.html?cat=engineering" class="category-card">
+        <div class="cat-icon">⚙️</div>
+        <strong>Engineering</strong>
+        <span>3,241 jobs</span>
+      </a>
+      <a href="jobs.html?cat=design" class="category-card">
+        <div class="cat-icon">🎨</div>
+        <strong>Design</strong>
+        <span>1,089 jobs</span>
+      </a>
+      <a href="jobs.html?cat=marketing" class="category-card">
+        <div class="cat-icon">📣</div>
+        <strong>Marketing</strong>
+        <span>987 jobs</span>
+      </a>
+      <a href="jobs.html?cat=data" class="category-card">
+        <div class="cat-icon">📊</div>
+        <strong>Data & AI</strong>
+        <span>2,140 jobs</span>
+      </a>
+      <a href="jobs.html?cat=product" class="category-card">
+        <div class="cat-icon">🗂️</div>
+        <strong>Product</strong>
+        <span>754 jobs</span>
+      </a>
+      <a href="jobs.html?cat=finance" class="category-card">
+        <div class="cat-icon">💰</div>
+        <strong>Finance</strong>
+        <span>612 jobs</span>
+      </a>
+      <a href="jobs.html?cat=sales" class="category-card">
+        <div class="cat-icon">🤝</div>
+        <strong>Sales</strong>
+        <span>889 jobs</span>
+      </a>
+      <a href="jobs.html?cat=operations" class="category-card">
+        <div class="cat-icon">🔧</div>
+        <strong>Operations</strong>
+        <span>431 jobs</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section">
+    <div class="section-header center">
+      <p class="section-eyebrow">Simple Process</p>
+      <h2 class="section-title">Hired in three steps</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <h3>Build your profile</h3>
+        <p>Add your skills, experience, and job preferences. It takes under 5 minutes and unlocks personalized matches.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <h3>Discover matches</h3>
+        <p>Browse curated listings or let CareerNova surface roles that fit your skills and salary expectations.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <h3>Apply & connect</h3>
+        <p>One-click apply with your CareerNova profile. Track every application from a single dashboard.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner">
+    <div class="cta-content">
+      <h2>Ready to find your next role?</h2>
+      <p>Join over 98,000 professionals already using CareerNova.</p>
+      <div class="cta-btns">
+        <a href="register.html" class="btn-primary btn-lg">Create Free Account</a>
+        <a href="post-job.html" class="btn-ghost-light btn-lg">Post a Job</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Career<span>Nova</span></a>
+        <p>Connecting talented people with companies that care about their work.</p>
+      </div>
+      <div class="footer-col">
+        <strong>For Job Seekers</strong>
+        <a href="jobs.html">Browse Jobs</a>
+        <a href="companies.html">Companies</a>
+        <a href="register.html">Create Profile</a>
+      </div>
+      <div class="footer-col">
+        <strong>For Employers</strong>
+        <a href="post-job.html">Post a Job</a>
+        <a href="#">Pricing</a>
+        <a href="#">Talent Search</a>
+      </div>
+      <div class="footer-col">
+        <strong>Company</strong>
+        <a href="#">About</a>
+        <a href="#">Blog</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 CareerNova. All rights reserved.</span>
+      <div class="footer-legal">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
